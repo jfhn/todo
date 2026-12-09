@@ -1,0 +1,21 @@
+{
+  "id": "todo-md",
+  "name": "Todo",
+  "author": "Jan Hindges",
+  "description": "Today, week, and month TODO lists from one markdown file.",
+  "version": "0.1.0",
+  "entryPoints": {
+    "main": "Main.qml",
+    "barWidget": "BarWidget.qml",
+    "panel": "Panel.qml",
+    "settings": "Settings.qml"
+  },
+  "metadata": {
+    "icon": "checklist",
+    "defaultSettings": {
+      "filePath": "~/todo.md",
+      "editor": "system",
+      "terminal": ""
+    }
+  }
+}
