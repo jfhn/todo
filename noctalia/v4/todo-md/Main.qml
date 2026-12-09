@@ -18,6 +18,7 @@ Item {
   }
   // { kind: "loading" } | { kind: "ready", text } | { kind: "failed", error }
   property var file: ({ "kind": "loading" })
+  onPathChanged: file = { "kind": "loading" }
   readonly property var sections: file.kind === "ready" ? Outline.parse(file.text) : []
   readonly property int openToday: sections.length === 0 ? 0 : sections[0].items.filter(item => !item.done).length
   // The keys of collapsed rows, as Outline.rows builds them. Rows start expanded.
@@ -61,6 +62,12 @@ Item {
         root.file = { "kind": "failed", "error": FileViewError.toString(error) };
         return;
       }
+      // Only the first load may create a missing file. A later "not found" is usually an
+      // editor mid-save: Neovim renames the old file away before it writes the new one.
+      // Writing the template then would overwrite that save. The new file triggers another
+      // reload, so the panel keeps the last text until then.
+      if (root.file.kind !== "loading")
+        return;
       setText(Outline.template);
       root.file = { "kind": "ready", "text": Outline.template };
     }
