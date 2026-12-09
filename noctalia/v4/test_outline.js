@@ -1,4 +1,4 @@
-// Run with: node --test test_outline.js
+// Run with: node --test noctalia/v4/test_outline.js
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");

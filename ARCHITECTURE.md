@@ -1,6 +1,13 @@
 # Architecture
 
-`todo-md/` is the plugin. `install.sh` symlinks it into `~/.config/noctalia/plugins/`.
+Each shell gets its own front-end under `<shell>/<version>/`. Today that is only
+`noctalia/v4/`. The front-ends share nothing, so a new one, like `noctalia/v5/`, is a
+new folder with its own plugin, installer, and tests.
+
+## Noctalia v4
+
+`noctalia/v4/todo-md/` is the plugin. `noctalia/v4/install.sh` symlinks it into
+`~/.config/noctalia/plugins/`.
 
 - `outline.js` is the file format, and the place to start reading. `parse` turns the
   text into three sections of nested items. `rows` flattens a section into the rows the

@@ -1,7 +1,7 @@
 # Todo
 
-A Noctalia v4 plugin that shows today's, this week's, and this month's TODOs from one
-markdown file. The bar shows how many top-level items in Today are still open.
+A [Noctalia](https://github.com/noctalia-dev/noctalia) plugin that shows today's, this
+week's, and this month's TODOs from one markdown file. The bar shows how many top-level items in Today are still open.
 
 ```markdown
 # Today
@@ -26,18 +26,21 @@ markdown file. The bar shows how many top-level items in Today are still open.
 The file is `~/todo.md` by default, and is created if missing. The gear in the panel opens the
 settings, which choose the file and the editor. The editors are the system default, VS Code, Zed, and Neovim. Neovim
 runs in Ghostty, kitty, Alacritty, foot, or WezTerm. The settings list only the installed
-ones. To add an editor or terminal, add a line to the tables in `todo-md/launch.js`.
+ones. To add an editor or terminal, add a line to the tables in `noctalia/v4/todo-md/launch.js`.
 
 ## Install
 
+Only Noctalia Shell v4 is supported for now.
+
 ```sh
-./install.sh
+noctalia/v4/install.sh
 ```
 
 Then restart Noctalia, enable Todo in Settings > Plugins, and add its widget to the bar.
+Keep the folder, because Noctalia loads the plugin from it.
 
 ## Test
 
 ```sh
-node --test test_*.js
+node --test noctalia/v4/test_*.js
 ```
