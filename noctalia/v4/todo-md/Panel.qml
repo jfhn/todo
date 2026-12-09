@@ -12,6 +12,7 @@ Item {
 
   readonly property var main: pluginApi.mainInstance
   property int tab: 0
+  onTabChanged: cursor = -1
   readonly property var section: main.sections[tab] ?? null
   readonly property var rows: section === null ? [] : Outline.rows(section.items, main.collapsed, section.title, 0)
   readonly property real indentWidth: 20 * Style.uiScaleRatio
@@ -19,6 +20,59 @@ Item {
   property real contentPreferredWidth: 440 * Style.uiScaleRatio
   property real contentPreferredHeight: column.implicitHeight + Style.margin2L
   property bool allowAttach: true
+
+  // The row the keys act on. It stays -1 until the first key press, so a mouse user sees no cursor.
+  property int cursor: -1
+  onRowsChanged: cursor = Math.min(cursor, rows.length - 1)
+  onCursorChanged: {
+    const item = rowRepeater.itemAt(cursor);
+    if (item === null)
+      return;
+    if (item.y < list.contentY)
+      list.contentY = item.y;
+    else if (item.y + item.height > list.contentY + list.height)
+      list.contentY = item.y + item.height - list.height;
+  }
+
+  focus: true
+  Component.onCompleted: forceActiveFocus()
+  Keys.onPressed: event => {
+    const row = rows[cursor] ?? null;
+    switch (event.key) {
+    case Qt.Key_Down:
+    case Qt.Key_J:
+      cursor = Math.min(cursor + 1, rows.length - 1);
+      break;
+    case Qt.Key_Up:
+    case Qt.Key_K:
+      cursor = Math.max(cursor - 1, Math.min(0, rows.length - 1));
+      break;
+    case Qt.Key_Left:
+    case Qt.Key_H:
+      if (row !== null && row.hasChildren && !row.collapsed)
+        main.toggleCollapsed(row.key);
+      break;
+    case Qt.Key_Right:
+    case Qt.Key_L:
+      if (row !== null && row.collapsed)
+        main.toggleCollapsed(row.key);
+      break;
+    case Qt.Key_Space:
+    case Qt.Key_Return:
+    case Qt.Key_Enter:
+      if (row !== null)
+        main.toggle(row.line);
+      break;
+    case Qt.Key_Tab:
+    case Qt.Key_Backtab:
+      tab = (tab + (event.key === Qt.Key_Tab ? 1 : 2)) % 3;
+      cursor = Math.min(0, rows.length - 1);
+      break;
+    default:
+      return;
+    }
+    event.accepted = true;
+  }
 
   ColumnLayout {
     id: column
@@ -101,11 +155,13 @@ Item {
         spacing: Style.marginXS
 
         Repeater {
+          id: rowRepeater
           model: root.rows
 
           RowLayout {
             id: row
             required property var modelData
+            required property int index
             Layout.fillWidth: true
             Layout.leftMargin: modelData.depth * root.indentWidth
             spacing: Style.marginS
@@ -128,6 +184,15 @@ Item {
             Item {
               Layout.fillWidth: true
               implicitHeight: entry.implicitHeight
+
+              Rectangle {
+                anchors.fill: parent
+                anchors.leftMargin: -Style.marginXS
+                anchors.rightMargin: -Style.marginXS
+                visible: row.index === root.cursor
+                radius: Style.radiusXS
+                color: Color.mSurfaceVariant
+              }
 
               RowLayout {
                 id: entry

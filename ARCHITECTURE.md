@@ -17,7 +17,8 @@ new folder with its own plugin, installer, and tests.
   its text or the read error. It also holds the collapsed rows, because v4 destroys the
   panel on close. A check-off writes the toggled text and updates `file` at once. The
   pencil runs `Launch.command`, and shows a toast if the settings name an unknown id.
-- `Panel.qml` draws the tabs and the rows of the chosen tab. It only calls `Main`.
+- `Panel.qml` draws the tabs and the rows of the chosen tab, and handles the keys. It only
+  calls `Main`.
 - `BarWidget.qml` shows `Main.openToday` and toggles the panel.
 - `launch.js` holds the literal tables of editors and terminals. `command` turns the
   chosen ids into the argv that opens the file. `test_launch.js` runs it under node.

@@ -20,6 +20,8 @@ week's, and this month's TODOs from one markdown file. The bar shows how many to
 - Each heading is one tab. Any other heading ends the tab above it.
 - Bullets nest by indentation. An item with children has a chevron that collapses it.
 - Clicking an item checks or unchecks it in the file. A bullet without `[ ]` counts as open.
+- Keys work too. `j`/`k` or the arrows move the cursor. Space or Enter checks the item. `h`/`l`
+  collapse and expand it. Tab and Shift+Tab switch tabs. Escape closes the panel.
 - The pencil opens the file in your editor. The panel reloads whenever the file changes.
 - Nothing moves between tabs by itself. Move items by editing the file.
 
